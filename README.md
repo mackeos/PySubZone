@@ -64,6 +64,44 @@ After installing PySubZone, the `subz` command is available. You can also run it
 python -m pysubzone
 ```
 
+## Standalone app — no Python required
+
+Don't want to install Python at all? Download the prebuilt **SubZone App** from the
+[app-v1.0.0 release](https://github.com/mackeos/PySubZone/releases/tag/app-v1.0.0)
+(verify against `subzone-app-1.0.0-SHA256SUMS.txt`):
+
+- **Any x86_64 Linux** — grab `subzone-app-1.0.0-linux-x86_64.tar.gz`, extract it, run the binary inside:
+
+  ```console
+  $ tar -xf subzone-app-1.0.0-linux-x86_64.tar.gz
+  $ ./subzone-app-1.0.0-linux-x86_64/subz tui
+  ```
+
+- **Arch Linux / pacman** — grab `subzone-app-1.0.0-1-x86_64.pkg.tar.zst` and install it:
+
+  ```console
+  $ sudo pacman -U subzone-app-1.0.0-1-x86_64.pkg.tar.zst
+  $ subz tui        # app lives in /opt/subzone, launcher at /usr/bin/subz
+  ```
+
+- **App source** — `subzone-app-1.0.0-src.zip` contains the launcher, tests and
+  the PyInstaller build scripts (Linux script included; Windows script ships
+  too and can be run on any Windows machine).
+
+The app bundles the Python runtime and every dependency; the subtitle engine
+(the *core*, i.e. the real `pysubzone` release) sits next to the executable in
+`core/` and can be **updated on its own** without replacing the app:
+
+```console
+$ subz core check      # compare the installed core with the latest PyPI release
+$ subz core update     # download, verify, smoke-test and swap in the new core
+$ subz core rollback   # undo the last core update
+```
+
+A cached background check on startup prints a one-line notice on stderr when a
+newer core exists (`SUBZONE_NO_UPDATE_CHECK=1` disables it). See the app README
+in the release for the full details.
+
 ## Quick start
 
 Search for a title, inspect its subtitle versions, and download one:
@@ -506,6 +544,11 @@ pytest
 ```
 
 The test suite is designed to run **offline**. It uses saved HTML fixtures and synthetic release names, so tests do not need to access SubZone.
+
+## Release notes
+
+The complete release history — every PySubZone version and the standalone app
+releases — lives in **[CHANGELOG.md](CHANGELOG.md)**.
 
 ## Support the project
 
