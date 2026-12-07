@@ -4,6 +4,54 @@ All notable releases of the PySubZone packages (`pysubzone` / `subf2m` on PyPI,
 tagged here as `v0.x.y`) and of the standalone **SubZone App** (tagged as
 `app-vX.Y.Z`). Newest first.
 
+## SubZone App 2.0.0 — 2026-12-07
+
+The GUI milestone: the standalone app now opens a modern Qt desktop
+interface (PySide6) instead of a console. Same functionality as the CLI and
+TUI, in a minimal, zen, dark-first window with a navy accent that follows
+the system light/dark preference — built for Hyprland/Wayland and tiling
+desktops.
+
+Assets (see [release app-v2.0.0](https://github.com/mackeos/PySubZone/releases/tag/app-v2.0.0)):
+
+| Asset | For |
+|---|---|
+| `subzone-app-2.0.0-linux-x86_64.tar.gz` | Any x86_64 Linux — extract, `./subz` opens the GUI |
+| `subzone-app-2.0.0-1-x86_64.pkg.tar.zst` | Arch Linux / pacman — app in `/opt/subzone`, `subz` on `PATH`, **desktop launcher entry + icon** included |
+| `subzone-app-2.0.0-src.zip` | Full app source with build scripts |
+| `subzone-app-2.0.0-SHA256SUMS.txt` | SHA-256 checksums of the three files |
+
+Highlights:
+
+- **Qt GUI** (`subz` with no arguments, or `subz gui`): Search, Title +
+  versions with a download dialog and progress, folder **auto-match**,
+  season-pack-first **bulk** mode with an interactive pack picker, the
+  popular/latest **browser**, a **Core** update center and Settings.
+  Appearance follows the system (dark first, navy accent) with a manual
+  override; the window icon and Wayland app id are set, so tiling
+  compositors handle it cleanly.
+- `subz tui` and every CLI command are unchanged — the GUI is the default
+  face, not a replacement.
+- **Core hot-update, now with pip**: `subz core update` fetches the newest
+  wheel from PyPI, verifies its SHA-256 and smoke-tests it; when a new core
+  needs dependencies the build does not bundle, the **bundled pip** installs
+  them into a sibling `core.site-lib` (which swaps and rolls back together
+  with the core). `subz core install FILE.whl|.tar.gz` installs a manual
+  download, `rollback` undoes everything, and the GUI's *Core* screen shows
+  step-by-step instructions for the manual route.
+- **App update checker**: the GUI watches GitHub releases for a newer
+  `app-vX.Y.Z` and offers a link (cached 6h; `SUBZONE_NO_UPDATE_CHECK=1`
+  disables both checkers).
+- **Compatibility gate**: the GUI declares a minimum core (`0.5.2`) and the
+  exact API surface it calls. A missing core is installed from inside the
+  window, a too-old core is updated from inside — and a core that is
+  genuinely **incompatible** (broken import, missing APIs) triggers a
+  *GUI update required* blocker with rollback as the escape hatch, instead
+  of half-working.
+- Wayland/xcb platform plugins and the SVG icon engine ship inside the
+  bundle; a `packaging/` folder in the portable archive explains how to
+  register the launcher entry manually.
+
 ## SubZone App 1.0.0 — 2026-12-07
 
 The first standalone build of PySubZone: the Python runtime, every dependency

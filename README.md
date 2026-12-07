@@ -67,30 +67,42 @@ python -m pysubzone
 ## Standalone app — no Python required
 
 Don't want to install Python at all? Download the prebuilt **SubZone App** from the
-[app-v1.0.0 release](https://github.com/mackeos/PySubZone/releases/tag/app-v1.0.0)
-(verify against `subzone-app-1.0.0-SHA256SUMS.txt`):
+[app-v2.0.0 release](https://github.com/mackeos/PySubZone/releases/tag/app-v2.0.0)
+(verify against `subzone-app-2.0.0-SHA256SUMS.txt`):
 
-- **Any x86_64 Linux** — grab `subzone-app-1.0.0-linux-x86_64.tar.gz`, extract it, run the binary inside:
-
-  ```console
-  $ tar -xf subzone-app-1.0.0-linux-x86_64.tar.gz
-  $ ./subzone-app-1.0.0-linux-x86_64/subz tui
-  ```
-
-- **Arch Linux / pacman** — grab `subzone-app-1.0.0-1-x86_64.pkg.tar.zst` and install it:
+- **Any x86_64 Linux** — grab `subzone-app-2.0.0-linux-x86_64.tar.gz`, extract it, run the binary inside:
 
   ```console
-  $ sudo pacman -U subzone-app-1.0.0-1-x86_64.pkg.tar.zst
-  $ subz tui        # app lives in /opt/subzone, launcher at /usr/bin/subz
+  $ tar -xf subzone-app-2.0.0-linux-x86_64.tar.gz
+  $ ./subzone-app-2.0.0-linux-x86_64/subz        # opens the Qt GUI
   ```
 
-- **App source** — `subzone-app-1.0.0-src.zip` contains the launcher, tests and
-  the PyInstaller build scripts (Linux script included; Windows script ships
-  too and can be run on any Windows machine).
+- **Arch Linux / pacman** — grab `subzone-app-2.0.0-1-x86_64.pkg.tar.zst` and install it:
+
+  ```console
+  $ sudo pacman -U subzone-app-2.0.0-1-x86_64.pkg.tar.zst
+  $ subz        # app in /opt/subzone, launcher at /usr/bin/subz
+  ```
+
+  The package also installs a **desktop launcher entry** ("SubZone", with a
+  hicolor icon), so the app appears in rofi, KDE and GNOME menus right away.
+
+- **App source** — `subzone-app-2.0.0-src.zip` contains the launcher, the Qt GUI,
+  the test suite and the PyInstaller build scripts (Linux script included; the
+  Windows script ships too and can be run on any Windows machine).
+
+The GUI is minimal and zen — dark-first with a navy accent, following the
+system light/dark preference when one exists (Hyprland/Wayland and tiling
+desktops get the dark look). The full feature set lives in the window:
+search, versions, downloads with progress, folder auto-match, season-pack
+bulk mode with a pack picker, and the popular/latest browser. `subz tui`
+and every CLI command still work exactly as before.
 
 The app bundles the Python runtime and every dependency; the subtitle engine
 (the *core*, i.e. the real `pysubzone` release) sits next to the executable in
-`core/` and can be **updated on its own** without replacing the app:
+`core/` and can be **updated on its own** without replacing the app — from
+PyPI, or from a `.whl` / `.tar.gz` file you downloaded (the *Core* screen
+shows the step-by-step instructions):
 
 ```console
 $ subz core check      # compare the installed core with the latest PyPI release
@@ -99,8 +111,13 @@ $ subz core rollback   # undo the last core update
 ```
 
 A cached background check on startup prints a one-line notice on stderr when a
-newer core exists (`SUBZONE_NO_UPDATE_CHECK=1` disables it). See the app README
-in the release for the full details.
+newer core exists (`SUBZONE_NO_UPDATE_CHECK=1` disables it); the GUI also
+watches the GitHub releases for a newer app build. If a future core needs
+dependencies the app build does not bundle, the bundled **pip** installs them
+next to the core automatically. And when a core version turns out to be
+**incompatible** with the running GUI, the app says so plainly — *GUI update
+required* — instead of half-working. See the app README in the release for
+the full details.
 
 ## Quick start
 
