@@ -64,60 +64,48 @@ After installing PySubZone, the `subz` command is available. You can also run it
 python -m pysubzone
 ```
 
-## Standalone app — no Python required
+## SubZone App — desktop GUI
 
-Don't want to install Python at all? Download the prebuilt **SubZone App** from the
-[app-v2.0.0 release](https://github.com/mackeos/PySubZone/releases/tag/app-v2.0.0)
-(verify against `subzone-app-2.0.0-SHA256SUMS.txt`):
+Prefer a window over a terminal? Download the prebuilt **SubZone App** from the
+[app-v3.0.0 release](https://github.com/mackeos/PySubZone/releases/tag/app-v3.0.0)
+(verify against `subzone-app-3.0.0-SHA256SUMS.txt`). Earlier standalone builds
+(app-v1.0.0 and app-v2.0.0) are **deprecated — do not use them**:
 
-- **Any x86_64 Linux** — grab `subzone-app-2.0.0-linux-x86_64.tar.gz`, extract it, run the binary inside:
-
-  ```console
-  $ tar -xf subzone-app-2.0.0-linux-x86_64.tar.gz
-  $ ./subzone-app-2.0.0-linux-x86_64/subz        # opens the Qt GUI
-  ```
-
-- **Arch Linux / pacman** — grab `subzone-app-2.0.0-1-x86_64.pkg.tar.zst` and install it:
+- **Any x86_64 Linux** — grab `subzone-app-3.0.0-linux-x86_64.tar.gz`, extract it, run the binary inside:
 
   ```console
-  $ sudo pacman -U subzone-app-2.0.0-1-x86_64.pkg.tar.zst
-  $ subz        # app in /opt/subzone, launcher at /usr/bin/subz
+  $ tar -xf subzone-app-3.0.0-linux-x86_64.tar.gz
+  $ ./subzone-app-3.0.0-linux-x86_64/subzone-app      # or ./subz
   ```
 
-  The package also installs a **desktop launcher entry** ("SubZone", with a
-  hicolor icon), so the app appears in rofi, KDE and GNOME menus right away.
+- **Arch Linux / pacman** — grab `subzone-app-3.0.0-1-x86_64.pkg.tar.zst` and install it:
 
-- **App source** — `subzone-app-2.0.0-src.zip` contains the launcher, the Qt GUI,
-  the test suite and the PyInstaller build scripts (Linux script included; the
-  Windows script ships too and can be run on any Windows machine).
+  ```console
+  $ sudo pacman -U subzone-app-3.0.0-1-x86_64.pkg.tar.zst
+  $ subzone-app      # or: subz
+  ```
 
-The GUI is minimal and zen — dark-first with a navy accent, following the
-system light/dark preference when one exists (Hyprland/Wayland and tiling
-desktops get the dark look). The full feature set lives in the window:
-search, versions, downloads with progress, folder auto-match, season-pack
-bulk mode with a pack picker, and the popular/latest browser. `subz tui`
-and every CLI command still work exactly as before.
+- **Windows x64** — run `packaging/build-windows.ps1` on a Windows machine; the
+  resulting zip is self-contained.
 
-The app bundles the Python runtime and every dependency; the subtitle engine
-(the *core*, i.e. the real `pysubzone` release) sits next to the executable in
-`core/` and can be **updated on its own** without replacing the app — from
-PyPI, or from a `.whl` / `.tar.gz` file you downloaded (the *Core* screen
-shows the step-by-step instructions):
+The app is a PySide6/Qt GUI with Search, title/version browsing, folder
+auto-match, bulk season packs, a pack picker, Browse, a Core update center and
+Settings. It follows the system light/dark theme, ships Wayland and xcb
+plugins for tiling desktops, and keeps the subtitle engine outside the app:
 
 ```console
-$ subz core check      # compare the installed core with the latest PyPI release
-$ subz core update     # download, verify, smoke-test and swap in the new core
-$ subz core rollback   # undo the last core update
+$ subzone-app core status
+$ subzone-app core install --version 0.5.2
+$ subzone-app core install-file ./pysubzone-0.5.2-py3-none-any.whl
+$ subzone-app core rollback
 ```
 
-A cached background check on startup prints a one-line notice on stderr when a
-newer core exists (`SUBZONE_NO_UPDATE_CHECK=1` disables it); the GUI also
-watches the GitHub releases for a newer app build. If a future core needs
-dependencies the app build does not bundle, the bundled **pip** installs them
-next to the core automatically. And when a core version turns out to be
-**incompatible** with the running GUI, the app says so plainly — *GUI update
-required* — instead of half-working. See the app README in the release for
-the full details.
+The core can be updated from PyPI, from a local wheel with in-app
+step-by-step instructions, or from the bundled wheel offline. Missing
+dependencies are installed into `core/site-lib` by the bundled pip, so they
+swap and roll back with the core. Running `subz` opens the GUI, while core
+commands such as `subz tui`, `subz search` and `subz auto` are delegated to
+the installed `pysubzone` engine.
 
 ## Quick start
 
